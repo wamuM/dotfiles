@@ -17,4 +17,4 @@ vff() {
     nvim "$p/$file"
 }
 
-alias ven="vff ~/.config/nvim/"
+alias vne="vff ~/.config/nvim/"

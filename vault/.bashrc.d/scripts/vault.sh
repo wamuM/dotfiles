@@ -22,10 +22,10 @@ close_vault(){
     if mountpoint -q "$MOUNTPOINT"; then
         echo "[x] Closing vault..."
         fusermount -u "$MOUNTPOINT" \
-        && echo "[X] Vault closed." \
+        && echo "[x] Vault closed." \
         || ( echo "[!] Something failed whilst closing"; exit $? )
     else 
-        echo "[X] Already closed."
+        echo "[x] Already closed."
     fi
 }
 if [ ! -f "$ENCRYPTED/gocryptfs.conf" ]; then
