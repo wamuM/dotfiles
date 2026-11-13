@@ -25,7 +25,7 @@ alias fetch='fastfetch'
 ## Rename window
 alias title="$SCRIPTS_DIR/title.sh"
 ## emacs
-alias emacs='echo Did you mean vim?'
+alias emacs='echo "Did you mean vim?"'
 
 ## Edit .bashrc.d
 alias shconf="$EDITOR ~/.bashrc.d/"
@@ -37,6 +37,9 @@ alias suspend="systemctl suspend"
 
 ## To see stdout and stderr clearly
 alias std="$SCRIPTS_DIR/std.sh"
+
+alias today='date +%Y-%m-%d'
+alias now='date +%H:%M:%S'
 
 ## To launch a program independently
 detach() {
@@ -53,17 +56,33 @@ alias f="fzf"
 
 ## Alert long commands
 beep() {
-    play -q -n synth 0.05 sine 800
+    if ! play -q -n synth 0.05 sine 800 2>/dev/null; then
+        echo "[beep] play (SoX) not installed" >&2
+        echo -e "\a"
+    fi
 }
+safe-notify() {
+    local title="${1:-Notification}"
+    local message="${2:-$*}"
 
+    if command -v notify-send &>/dev/null; then
+        if ! notify-send "$title" "$message" 2>/dev/null; then
+            echo "[$title] $message"
+            echo "[safe-notify] notify-send failed" &>2
+        fi
+    else
+        echo "[$title] $message"
+        echo "[safe-notify] notify-send not installed" &>2
+    fi
+}
 alert() {
     "$@"
     local status=$?
 
     if [ "$status" -eq 0 ]; then
-        notify-send "Successful command" "$*"
+        safe-notify "Successful command" "$*"
     else
-        notify-send "Error with command" "$*"
+        safe-notify "Error with command" "$*"
     fi
 
     beep
