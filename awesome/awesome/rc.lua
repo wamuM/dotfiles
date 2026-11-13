@@ -122,32 +122,33 @@ awful.layout.layouts = {
 
 -- {{{ Menu
 -- Create a launcher widget and a main menu
-myawesomemenu = {
-   { "hotkeys", function() hotkeys_popup.show_help(nil, awful.screen.focused()) end },
-   { "manual", terminal .. " -e man awesome" },
-   { "edit config", editor_cmd .. " " .. awesome.conffile },
-   { "restart", awesome.restart }, { "quit", function() awesome.quit() end }, }
-
-local menu_awesome = { "awesome", myawesomemenu, beautiful.awesome_icon }
-local menu_terminal = { "open terminal", terminal }
-
-if has_fdo then
-    mymainmenu = freedesktop.menu.build({
-        before = { menu_awesome },
-        after =  { menu_terminal }
-    })
-else 
-    mymainmenu = awful.menu({
-        items = {
-            menu_awesome,
-            menu_terminal,
-        }
-    })
-end
-
+-- myawesomemenu = {
+--    { "hotkeys", function() hotkeys_popup.show_help(nil, awful.screen.focused()) end },
+--    { "manual", terminal .. " -e man awesome" },
+--    { "edit config", editor_cmd .. " " .. awesome.conffile },
+--    { "restart", awesome.restart }, { "quit", function() awesome.quit() end }, }
+--
+-- local menu_awesome = { "awesome", myawesomemenu, beautiful.awesome_icon }
+-- local menu_terminal = { "open terminal", terminal }
+--
+-- if has_fdo then
+--     mymainmenu = freedesktop.menu.build({
+--         before = { menu_awesome },
+--         after =  { menu_terminal }
+--     })
+-- else 
+--     mymainmenu = awful.menu({
+--         items = {
+--             menu_awesome,
+--             menu_terminal,
+--         }
+--     })
+-- end
+--
 
 mylauncher = awful.widget.launcher({ image = beautiful.awesome_icon,
-                                     menu = mymainmenu })
+                                     -- menu = mymainmenu })
+                                     command = "launcher"})
 
 -- Menubar configuration
 menubar.utils.terminal = terminal -- Set the terminal for applications that require it
@@ -353,8 +354,12 @@ globalkeys = gears.table.join(
     awful.key({ modkey,           }, "Escape", function () awful.spawn("power-options") end,
               {description = "power options", group = "desktop"}),
 
-    awful.key({}, "Print", function() awful.spawn("screenshot") end,
-              {description = "print screen", group = "desktop"}),
+    awful.key({}, "Print", function() awful.spawn("flameshot gui") end,
+              {description = "Screenshot GUI", group = "desktop"}),
+    awful.key({ modkey }, "Print", function() awful.spawn("flameshot full") end,
+              {description = "Screenshot All", group = "desktop"}),
+    awful.key({ "Control" }, "Print",  function() awful.spawn("flameshot full") end,
+              {description = "Screenshot All", group = "desktop"}),
 
     awful.key({ modkey },            "r",     function () awful.spawn("launcher") end,
               {description = "run the launcher", group = "desktop"}),
@@ -367,6 +372,9 @@ globalkeys = gears.table.join(
 
     awful.key({ modkey }, "b", function() awful.spawn("xdg-open about:home") end,
               {description = "open browser", group = "desktop"}),
+
+    awful.key({ modkey }, "k", function() awful.spawn("xkill") end,
+              {description = "xkill", group = "desktop"}),
 --- tag
     awful.key({ modkey,  "Shift"  }, "h",   awful.tag.viewprev,
               {description = "view previous", group = "tag"}),
