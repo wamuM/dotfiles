@@ -28,5 +28,12 @@ if [[ $- == *i* ]]; then
             exit
         fi
         echo "[WARNING] You are no longer in a tmux session, you can run 'tmux-picker' to choose one"
+        read -n 1 -s -p "Do you want to close the terminal [Y/n]? " reply
+        echo "" 
+        if [[ "$reply" != "n" && "$reply" != "N" ]]; then
+            exit
+        fi
+        unset reply
+
     fi
 fi
