@@ -1,16 +1,27 @@
+local is_nixos = vim.fn.filereadable("/etc/NIXOS") == 1
 return {
-    { 'https://github.com/neovim/nvim-lspconfig' },
+    { "mason-org/mason.nvim", enabled = not is_nixos, opts={},},
+    { "mason-org/mason-lspconfig.nvim", enabled = not is_nixos, 
+      opts = {},
+      dependencies = {"mason-org/mason.nvim", "neovim/nvim-lspconfig"},
+    },
+
+    { 'neovim/nvim-lspconfig',
+      config = function()
+            vim.lsp.enable("hls")
+      end,
+    },
+
     {
         "folke/lazydev.nvim",
         ft = "lua", -- only load on lua files
         opts = {
             library = {
-                -- See the configuration section for more details
-                -- Load luvit types when the `vim.uv` word is found
                 { path = "${3rd}/luv/library", words = { "vim%.uv" } },
             },
         },
     },
+
     { -- optional cmp completion source for require statements and module annotations
         "hrsh7th/nvim-cmp",
         opts = function(_, opts)
