@@ -2,11 +2,10 @@
 
 vff() {
     local p="${1:-.}"
+    local query="${2:-}"
     local file
-    local status
 
-    file=$(cd "$p" && fzf)
-
+    file=$(cd "$p" && fzf --query="$query")
     local status=$?
 
     if (( $status != 0 )); then
@@ -17,4 +16,5 @@ vff() {
     nvim "$p/$file"
 }
 
+alias vf="vff ."
 alias vne="vff ~/.config/nvim/"

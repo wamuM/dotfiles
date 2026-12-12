@@ -8,9 +8,13 @@ return {
 
     { 'neovim/nvim-lspconfig',
       config = function()
-            vim.lsp.enable("hls")
+            vim.lsp.enable({ 
+                -- "hls", -- haskell-tools.nvim manages this
+                "pyright",
+            })
       end,
     },
+
 
     {
         "folke/lazydev.nvim",
